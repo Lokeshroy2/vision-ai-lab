@@ -1,30 +1,47 @@
-from ultralytics import YOLO
+import argparse
+from pathlib import Path
+
 import torch
+from ultralytics import YOLO
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description="Train YOLO segmentation on car parts")
+    p.add_argument("--name", default="carparts_seg_v1", help="run name")
+    p.add_argument("--model", default="yolo11n-seg.pt", help="pretrained weights")
+    p.add_argument("--epochs", type=int, default=30)
+    p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--patience", type=int, default=10)
+    p.add_argument("--fliplr", type=float, default=0.5,
+                   help="horizontal flip prob; use 0.0 for left/right-specific classes")
+    return p.parse_args()
 
 
 def main():
+    args = parse_args()
     device = 0 if torch.cuda.is_available() else "cpu"
     print(f"Training on: {torch.cuda.get_device_name(0) if device == 0 else 'CPU'}")
+    print(f"Run: {args.name} | model={args.model} | fliplr={args.fliplr}")
 
-    # Pretrained on COCO -> we fine-tune on car parts (transfer learning)
-    model = YOLO("yolo11n-seg.pt")
-
+    model = YOLO(args.model)
     model.train(
         data="carparts-seg.yaml",
-        epochs=30,          # full passes over the training data
-        imgsz=640,          # images resized to 640x640
-        batch=8,            # images per step; safe for 3.7GB VRAM
-        workers=4,          # CPU threads for data loading
-        amp=True,           # mixed precision (FP16) -> less VRAM, faster
-        patience=10,        # early stop if no improvement for 10 epochs
+        epochs=args.epochs,
+        imgsz=640,
+        batch=args.batch,
+        workers=4,
+        amp=True,
+        patience=args.patience,
+        fliplr=args.fliplr,
         device=device,
-        project="runs",
-        name="carparts_seg_v1",
+        project=str(Path("runs").resolve()),  # absolute -> no nested runs/segment/runs
+        name=args.name,
         exist_ok=True,
     )
 
     metrics = model.val()
-    print(f"\nBox  mAP50: {metrics.box.map50:.3f} | mAP50-95: {metrics.box.map:.3f}")
+    print(f"\n[{args.name}]")
+    print(f"Box  mAP50: {metrics.box.map50:.3f} | mAP50-95: {metrics.box.map:.3f}")
     print(f"Mask mAP50: {metrics.seg.map50:.3f} | mAP50-95: {metrics.seg.map:.3f}")
 
 
