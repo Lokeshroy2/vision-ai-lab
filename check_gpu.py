@@ -16,3 +16,4 @@ if torch.cuda.is_available():
     print("GPU compute test: OK ✅")
 else:
     print("GPU not detected ❌ (driver issue or reboot pending)")
+    
