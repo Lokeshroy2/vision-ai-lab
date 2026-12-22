@@ -132,6 +132,8 @@ def draw(img, parts, findings):
 
 
 
+
+
 def main():
     args = parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
