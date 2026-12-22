@@ -130,6 +130,8 @@ def draw(img, parts, findings):
     return canvas
 
 
+
+
 def main():
     args = parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -166,6 +168,7 @@ def main():
             print(f"  {f['part']:<18} {f['damage']:<14} conf {f['confidence']:.2f}  "
                   f"{pct:<16} {f['severity']}")
 
+
     if total:
         print(f"\nDamages: {total} | unassigned: {unassigned} ({unassigned / total:.0%})")
     print(f"Saved -> {OUT_DIR}/")
@@ -173,5 +176,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-    
