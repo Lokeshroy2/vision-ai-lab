@@ -1,3 +1,4 @@
+import argparse
 import random
 from collections import Counter
 from pathlib import Path
@@ -9,6 +10,13 @@ from ultralytics.data.utils import check_det_dataset, img2label_paths
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 OUT_DIR = Path("outputs")
 OUT_DIR.mkdir(exist_ok=True)
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description="Explore a YOLO segmentation dataset")
+    p.add_argument("--data", default="carparts-seg.yaml", help="dataset yaml")
+    p.add_argument("--out", default=None, help="output image name")
+    return p.parse_args()
 
 
 def list_images(folder):
@@ -42,14 +50,15 @@ def draw_sample(img_path, names, colors, size=640):
         cv2.polylines(img, [poly], True, colors[cls], 2)
         x, y = poly[0]
         cv2.putText(img, names[cls], (int(x), int(y)), cv2.FONT_HERSHEY_SIMPLEX,
-                    0.6, colors[cls], 2)
+                    0.8, colors[cls], 2)
 
     img = cv2.addWeighted(overlay, 0.4, img, 0.6, 0)
     return cv2.resize(img, (size, size))
 
 
 def main():
-    data = check_det_dataset("carparts-seg.yaml")  # downloads if missing
+    args = parse_args()
+    data = check_det_dataset(args.data)
     names = data["names"]
     print(f"Dataset path : {data['path']}")
     print(f"Classes ({len(names)}): {list(names.values())}\n")
@@ -72,12 +81,13 @@ def main():
                 print(f"    {names[cls]:<20} {n}")
         print()
 
-    # 2x2 grid of random labeled training samples
+    # 3x3 grid of random labeled training samples
     train_imgs = list_images(data["train"])
-    picks = random.sample(train_imgs, 4)
+    picks = random.sample(train_imgs, 9)
     tiles = [draw_sample(p, names, colors) for p in picks]
-    grid = np.vstack([np.hstack(tiles[:2]), np.hstack(tiles[2:])])
-    out = OUT_DIR / "sample_labels.jpg"
+    grid = np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, 9, 3)])
+    out_name = args.out or f"{Path(args.data).stem}_samples.jpg"
+    out = OUT_DIR / out_name
     cv2.imwrite(str(out), grid)
     print(f"Saved labeled samples -> {out}")
 
