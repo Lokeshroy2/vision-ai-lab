@@ -1,0 +1,45 @@
+{
+  "image": "000046_jpg.rf.eceedbe03da95f142fc888d8041acabd.jpg",
+  "parts_detected": [
+    "front_glass",
+    "front_left_light"
+  ],
+  "findings": [
+    {
+      "part": "unassigned",
+      "damage": "scratch",
+      "confidence": 0.89,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "front_left_light",
+      "damage": "scratch",
+      "confidence": 0.84,
+      "damage_pct_of_part": 93.1,
+      "severity": "severe"
+    },
+    {
+      "part": "unassigned",
+      "damage": "scratch",
+      "confidence": 0.73,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "unassigned",
+      "damage": "scratch",
+      "confidence": 0.73,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    }
+  ],
+  "summary": {
+    "unassigned": [
+      "scratch"
+    ],
+    "front_left_light": [
+      "scratch"
+    ]
+  }
+}

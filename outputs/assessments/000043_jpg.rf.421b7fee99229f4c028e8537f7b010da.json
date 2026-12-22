@@ -1,0 +1,37 @@
+{
+  "image": "000043_jpg.rf.421b7fee99229f4c028e8537f7b010da.jpg",
+  "parts_detected": [
+    "front_bumper",
+    "front_glass",
+    "trunk",
+    "wheel"
+  ],
+  "findings": [
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.8,
+      "damage_pct_of_part": 16.9,
+      "severity": "moderate"
+    },
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.67,
+      "damage_pct_of_part": 3.7,
+      "severity": "minor"
+    },
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.43,
+      "damage_pct_of_part": 2.8,
+      "severity": "minor"
+    }
+  ],
+  "summary": {
+    "front_bumper": [
+      "scratch"
+    ]
+  }
+}

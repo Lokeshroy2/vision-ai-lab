@@ -1,0 +1,65 @@
+{
+  "image": "000035_jpg.rf.781c09659c803782d50086ba58f95a85.jpg",
+  "parts_detected": [
+    "back_left_door",
+    "front_bumper",
+    "hood",
+    "wheel"
+  ],
+  "findings": [
+    {
+      "part": "unassigned",
+      "damage": "dent",
+      "confidence": 0.88,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "hood",
+      "damage": "dent",
+      "confidence": 0.88,
+      "damage_pct_of_part": 100.0,
+      "severity": "severe"
+    },
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.83,
+      "damage_pct_of_part": 29.3,
+      "severity": "severe"
+    },
+    {
+      "part": "front_bumper",
+      "damage": "lamp broken",
+      "confidence": 0.7,
+      "damage_pct_of_part": 29.7,
+      "severity": "severe (replace)"
+    },
+    {
+      "part": "unassigned",
+      "damage": "dent",
+      "confidence": 0.68,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.58,
+      "damage_pct_of_part": 11.0,
+      "severity": "moderate"
+    }
+  ],
+  "summary": {
+    "unassigned": [
+      "dent"
+    ],
+    "hood": [
+      "dent"
+    ],
+    "front_bumper": [
+      "lamp broken",
+      "scratch"
+    ]
+  }
+}

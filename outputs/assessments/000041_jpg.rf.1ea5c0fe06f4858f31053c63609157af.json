@@ -1,0 +1,28 @@
+{
+  "image": "000041_jpg.rf.1ea5c0fe06f4858f31053c63609157af.jpg",
+  "parts_detected": [
+    "left_mirror"
+  ],
+  "findings": [
+    {
+      "part": "unassigned",
+      "damage": "glass shatter",
+      "confidence": 0.94,
+      "damage_pct_of_part": null,
+      "severity": "severe (replace)"
+    },
+    {
+      "part": "unassigned",
+      "damage": "dent",
+      "confidence": 0.72,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    }
+  ],
+  "summary": {
+    "unassigned": [
+      "dent",
+      "glass shatter"
+    ]
+  }
+}

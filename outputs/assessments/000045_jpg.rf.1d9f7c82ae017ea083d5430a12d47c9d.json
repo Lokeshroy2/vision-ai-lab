@@ -1,0 +1,43 @@
+{
+  "image": "000045_jpg.rf.1d9f7c82ae017ea083d5430a12d47c9d.jpg",
+  "parts_detected": [
+    "back_left_door",
+    "front_glass",
+    "front_left_door",
+    "front_left_light",
+    "right_mirror",
+    "wheel"
+  ],
+  "findings": [
+    {
+      "part": "front_left_door",
+      "damage": "dent",
+      "confidence": 0.86,
+      "damage_pct_of_part": 48.0,
+      "severity": "severe"
+    },
+    {
+      "part": "unassigned",
+      "damage": "scratch",
+      "confidence": 0.75,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "unassigned",
+      "damage": "crack",
+      "confidence": 0.36,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    }
+  ],
+  "summary": {
+    "front_left_door": [
+      "dent"
+    ],
+    "unassigned": [
+      "crack",
+      "scratch"
+    ]
+  }
+}

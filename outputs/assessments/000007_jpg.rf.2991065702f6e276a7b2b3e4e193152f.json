@@ -1,0 +1,20 @@
+{
+  "image": "000007_jpg.rf.2991065702f6e276a7b2b3e4e193152f.jpg",
+  "parts_detected": [
+    "wheel"
+  ],
+  "findings": [
+    {
+      "part": "wheel",
+      "damage": "tire flat",
+      "confidence": 0.95,
+      "damage_pct_of_part": 100.0,
+      "severity": "severe (replace)"
+    }
+  ],
+  "summary": {
+    "wheel": [
+      "tire flat"
+    ]
+  }
+}

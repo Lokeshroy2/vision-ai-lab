@@ -1,0 +1,26 @@
+{
+  "image": "000044_jpg.rf.2d7475ef2f0982a4caeaacf9b150ef60.jpg",
+  "parts_detected": [],
+  "findings": [
+    {
+      "part": "unassigned",
+      "damage": "scratch",
+      "confidence": 0.63,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    },
+    {
+      "part": "unassigned",
+      "damage": "crack",
+      "confidence": 0.51,
+      "damage_pct_of_part": null,
+      "severity": "unknown"
+    }
+  ],
+  "summary": {
+    "unassigned": [
+      "crack",
+      "scratch"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "image": "000040_jpg.rf.0d5c2e29b86a83979fc10660e8209b8a.jpg",
+  "parts_detected": [
+    "front_bumper",
+    "front_right_light",
+    "wheel"
+  ],
+  "findings": [
+    {
+      "part": "front_bumper",
+      "damage": "scratch",
+      "confidence": 0.86,
+      "damage_pct_of_part": 8.3,
+      "severity": "moderate"
+    }
+  ],
+  "summary": {
+    "front_bumper": [
+      "scratch"
+    ]
+  }
+}
