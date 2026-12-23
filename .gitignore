@@ -3,3 +3,4 @@ runs/
 datasets/
 *.pt
 __pycache__/
+*.onnx
