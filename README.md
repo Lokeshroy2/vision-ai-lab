@@ -1,5 +1,7 @@
 # Vision AI Lab: Vehicle Damage Assessment for Insurance Claims
 
+**🚀 [Live Demo](https://huggingface.co/spaces/Lokeshchandraroy/vehicle-damage-assessment)**: runs entirely in your browser, no server, your photo never leaves your device.
+
 Two custom-trained instance segmentation models combined into a pipeline that takes a car
 photo and reports **which part is damaged, what kind of damage, and how severe**.
 
@@ -20,11 +22,30 @@ This project automates the first-pass assessment from customer photos.
 
 | Model | Dataset | Architecture | Mask mAP50 | Mask mAP50-95 | Inference |
 |---|---|---|---|---|---|
-| Car parts | carparts-seg (23 classes) | YOLO11n-seg | **0.840** | **0.651** | ~4–8 ms |
-| Damage | CarDD (6 classes) | YOLO11s-seg | **0.714** | **0.544** | ~6–12 ms |
+| Car parts | carparts-seg (23 classes) | YOLO11n-seg | **0.840** | **0.651** | ~4–8 ms (GPU) |
+| Damage | CarDD (6 classes) | YOLO11s-seg | **0.714** | **0.544** | ~6–12 ms (GPU) |
 
 Val and test scores are close (damage: 0.716 vs 0.714 mask mAP50), so the models generalize
 rather than memorize.
+
+## Deployment: in-browser inference (free, serverless)
+
+Both models are exported to **ONNX** and run client-side with **ONNX Runtime Web (WASM)**,
+hosted as a static page on Hugging Face Spaces.
+
+- **No backend:** zero hosting cost, no cold starts, and images stay on the user's device
+- **Whole pipeline in JavaScript:** letterbox preprocessing, YOLO output decoding, per-class
+  NMS, mask reconstruction from prototype masks (`sigmoid(coefficients · prototypes)`),
+  part-damage fusion and severity rules
+- Both models share the same 640 px letterbox, so masks are compared directly on the
+  160×160 prototype grid
+- ~50 MB model download on first visit (browser-cached), ~1–2 s per image on a laptop CPU
+
+```
+deploy/export_onnx.py    # .pt -> .onnx, writes class names + examples
+deploy_static/index.html # the entire browser app
+deploy/app.py            # Gradio version for local use
+```
 
 ## Stage 1: Car Parts Segmentation
 
@@ -101,6 +122,8 @@ how much of the part is damaged.
 ## Known Limitations
 - Generic classes (`front_light`, `back_light`) overlap with side-specific ones, and score
   below 0.1 mask mAP50-95 on test, which points to inconsistent labeling in the source data.
+- The parts taxonomy has no `fender` class, so fender damage gets assigned to a neighbouring
+  part (usually the bumper).
 - Some test classes have very few instances (`back_door`, `front_door`: 7 each).
 - Severity is a heuristic, not a cost model.
 
@@ -108,6 +131,7 @@ how much of the part is damaged.
 - Flip augmentation with left/right label swapping for the parts model.
 - Fine-tune the parts model on close-up images to reduce the domain gap.
 - Relabel or merge ambiguous damage classes (scratch / crack).
+- INT8-quantized ONNX models for a smaller browser download.
 
 ## Project Structure
 ```
@@ -118,6 +142,8 @@ train.py             # configurable training (data, model, imgsz, batch, fliplr,
 predict.py           # inference on test images
 eval_test.py         # evaluate a run on the held-out test split
 assess.py            # Stage 3: part + damage fusion -> claim report
+deploy/              # ONNX export + local Gradio app
+deploy_static/       # in-browser app (ONNX Runtime Web), deployed to HF Spaces
 outputs/             # sample labels, predictions, assessment examples
 ```
 
@@ -137,11 +163,16 @@ python train.py --data ../datasets/cardd-yolo/cardd.yaml --name damage_seg_v3_sm
 # Evaluate + assess
 python eval_test.py --run damage_seg_v3_small --data ../datasets/cardd-yolo/cardd.yaml
 python assess.py --image path/to/car.jpg --damage-run damage_seg_v3_small --device 0
+
+# Browser deployment
+cd deploy && python export_onnx.py
+cd ../deploy_static && python -m http.server 8000
 ```
 
 ## Datasets & Credits
 - Car parts: Ultralytics `carparts-seg`
 - Damage: CarDD (Wang et al.), Roboflow Universe export "CarDD-YOLO formed" by AdeemVLM, CC BY 4.0
+- Models: Ultralytics YOLO11 (AGPL-3.0)
 
 ## Tech
-PyTorch · Ultralytics YOLO11 · OpenCV · CUDA
+PyTorch · Ultralytics YOLO11 · OpenCV · CUDA · ONNX · ONNX Runtime Web · Hugging Face Spaces
